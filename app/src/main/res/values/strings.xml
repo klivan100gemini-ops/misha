@@ -1,0 +1,94 @@
+<resources>
+    <string name="app_name">Подкаты</string>
+
+    <!-- Navigation -->
+    <string name="nav_generate">Генератор</string>
+    <string name="nav_favorites">Избранное</string>
+    <string name="nav_secret">Секрет</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_badge">Знакомства на ходу</string>
+    <string name="auth_title">Лёгкий старт любого разговора</string>
+    <string name="auth_subtitle">Подбирайте уважительные, живые и остроумные фразы под любую ситуацию, слушайте правильную интонацию и сохраняйте любимые в облако.</string>
+    <string name="auth_sign_in_google">Войти через Google</string>
+    <string name="auth_signing_in">Входим…</string>
+    <string name="auth_hero_cd">Иллюстрация уютного вечернего кафе для знакомств</string>
+    <string name="auth_feature_ai">Умная генерация под любую обстановку</string>
+    <string name="auth_feature_audio">Озвучка фраз для тренировки интонации</string>
+    <string name="auth_feature_cloud">Избранное всегда под рукой на любом устройстве</string>
+
+    <!-- Generator Screen -->
+    <string name="generator_title">Генератор подкатов</string>
+    <string name="generator_subtitle">Выберите ситуацию и настроение — ИИ предложит естественные и тёплые фразы</string>
+    <string name="section_situation">Ситуация</string>
+    <string name="section_tone">Тон общения</string>
+    <string name="custom_context_label">Детали ситуации (необязательно)</string>
+    <string name="custom_context_placeholder">Например: стоит с кофе в парке, улыбается, ждёт автобус…</string>
+    <string name="btn_generate">Сгенерировать фразы</string>
+    <string name="btn_regenerate">Ещё варианты</string>
+    <string name="generating_status">Придумываем естественные фразы…</string>
+    <string name="results_header">Готовые варианты</string>
+    <string name="tip_prefix">Совет по подаче:</string>
+    <string name="empty_generator_title">Выберите обстановку и нажмите «Сгенерировать»</string>
+    <string name="empty_generator_hint">Каждую фразу можно сразу прослушать вслух, скопировать или сохранить в избранное.</string>
+    <string name="error_retry">Попробовать снова</string>
+
+    <!-- Actions & Audio -->
+    <string name="action_speak">Озвучить фразу</string>
+    <string name="action_stop_audio">Остановить озвучку</string>
+    <string name="action_save_favorite">Сохранить в избранное</string>
+    <string name="action_saved">В избранном</string>
+    <string name="action_copy">Скопировать текст</string>
+    <string name="action_delete">Удалить из избранного</string>
+    <string name="action_edit_note">Редактировать заметку</string>
+    <string name="action_sign_out">Выйти из аккаунта</string>
+    <string name="toast_copied">Фраза скопирована</string>
+    <string name="toast_saved">Сохранено в избранное</string>
+    <string name="toast_deleted">Удалено из избранного</string>
+    <string name="toast_note_updated">Заметка обновлена</string>
+    <string name="speech_speed_label">Темп речи</string>
+    <string name="audio_playing_indicator">Озвучивается…</string>
+
+    <!-- Favorites Screen -->
+    <string name="favorites_title">Избранное на ходу</string>
+    <string name="favorites_subtitle">Быстрый доступ к вашим лучшим фразам</string>
+    <string name="favorites_filter_all">Все</string>
+    <string name="favorites_search_hint">Поиск по сохранённым фразам…</string>
+    <string name="favorites_empty_title">Пока пусто</string>
+    <string name="favorites_empty_body">Сохраняйте удачные фразы из генератора — они синхронизируются с облаком и всегда будут под рукой.</string>
+    <string name="favorites_go_generate">Перейти к генератору</string>
+    <string name="favorites_note_prefix">Заметка:</string>
+    <string name="dialog_edit_title">Редактировать фразу</string>
+    <string name="dialog_line_label">Текст фразы</string>
+    <string name="dialog_note_label">Личная заметка (необязательно)</string>
+    <string name="dialog_save">Сохранить</string>
+    <string name="dialog_cancel">Отмена</string>
+
+    <!-- Secret Section -->
+    <string name="secret_badge">СЕКРЕТНЫЙ РАЗДЕЛ</string>
+    <string name="secret_rhyme_line_1">Миша, Миша, Михаил,</string>
+    <string name="secret_rhyme_line_2">жопу он свою побрил</string>
+    <string name="secret_rhyme_full">Миша, Миша, Михаил, жопу он свою побрил</string>
+    <string name="secret_subtitle">Вы нашли тайную комнату юмора в меню приложения!</string>
+    <string name="secret_play_button">Озвучить вслух</string>
+    <string name="secret_stop_button">Хватит, стоп!</string>
+    <string name="secret_copy_button">Скопировать</string>
+    <string name="secret_cheer_button">Похлопать Мише</string>
+    <string name="secret_cheer_counter">Аплодисментов Мише: %1$d</string>
+    <string name="secret_art_cd">Забавная комикс-иллюстрация секретного раздела</string>
+
+    <!-- Situation Categories -->
+    <string name="cat_cafe">Кофейня и обед</string>
+    <string name="cat_transit">Дорога и транспорт</string>
+    <string name="cat_work_break">Перерыв на работе</string>
+    <string name="cat_city_walk">Парк и прогулка</string>
+    <string name="cat_market">Магазин и рынок</string>
+    <string name="cat_evening">Вечерний город</string>
+    <string name="cat_custom">Своя ситуация</string>
+
+    <!-- Tones -->
+    <string name="tone_warm">Тёплый и душевный</string>
+    <string name="tone_playful">Лёгкий и игривый</string>
+    <string name="tone_witty">Остроумный</string>
+    <string name="tone_compliment">Искренний комплимент</string>
+</resources>

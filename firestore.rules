@@ -1,0 +1,82 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidCategory(category) {
+      return category in ['CAFE', 'TRANSIT', 'WORK_BREAK', 'CITY_WALK', 'MARKET', 'EVENING', 'CUSTOM'];
+    }
+
+    function isValidTone(tone) {
+      return tone in ['WARM', 'PLAYFUL', 'WITTY', 'COMPLIMENT'];
+    }
+
+    function isValidFavoriteLine(data) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.text is string &&
+             data.text.size() >= 2 &&
+             data.text.size() <= 600 &&
+             data.category is string &&
+             data.category.size() <= 32 &&
+             isValidCategory(data.category) &&
+             data.tone is string &&
+             data.tone.size() <= 32 &&
+             isValidTone(data.tone) &&
+             (!('contextTip' in data) || (data.contextTip is string && data.contextTip.size() <= 300)) &&
+             (!('note' in data) || (data.note is string && data.note.size() <= 300)) &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/favorites/{favoriteId} {
+      allow get: if isOwner(userId) && isValidId(favoriteId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(favoriteId) &&
+                       incoming().keys().hasAll(['userId', 'text', 'category', 'tone', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'text', 'category', 'tone', 'contextTip', 'note', 'createdAt', 'updatedAt']) &&
+                       isValidFavoriteLine(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(favoriteId) &&
+                       isValidFavoriteLine(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().category == existing().category &&
+                       incoming().tone == existing().tone &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['text', 'note', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(favoriteId);
+    }
+  }
+}

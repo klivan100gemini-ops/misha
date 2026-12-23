@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "FavoriteLine": {
+      "title": "FavoriteLine",
+      "description": "A user's saved dating icebreaker/pickup line with situation category, tone, optional tip, and personal note.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid"
+        },
+        "text": {
+          "type": "string",
+          "description": "The generated or customized pickup line text (2-600 chars)"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["CAFE", "TRANSIT", "WORK_BREAK", "CITY_WALK", "MARKET", "EVENING", "CUSTOM"],
+          "description": "Situation category identifier"
+        },
+        "tone": {
+          "type": "string",
+          "enum": ["WARM", "PLAYFUL", "WITTY", "COMPLIMENT"],
+          "description": "Tone of the pickup line"
+        },
+        "contextTip": {
+          "type": "string",
+          "description": "Optional short delivery or conversation continuation tip (0-300 chars)"
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional user personal note for quick recall on the go (0-300 chars)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation and updates"
+        }
+      },
+      "required": ["userId", "text", "category", "tone", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/favorites/{favoriteId}": {
+      "schema": {
+        "$ref": "#/entities/FavoriteLine"
+      },
+      "description": "Per-user collection of saved favorite pickup lines for quick access on the go"
+    }
+  }
+}
